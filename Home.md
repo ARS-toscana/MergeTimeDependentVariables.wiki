@@ -16,7 +16,7 @@ Input is a set of data tables that contain time-dependent variables.
 
 ```
 output dataset <- MergeTimeDependentVariables(input_datasets = ...,
-					      UnitOfObservation = ...,
+					      unit_of_observation = ...,
 					      start_record_date = ...,
 					      end_record_date = ...,
 					      TDvalues = ...,
