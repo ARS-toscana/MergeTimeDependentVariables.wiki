@@ -24,15 +24,44 @@ and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple var
 |P01|721|760|Rome|23Oct2022|5|
 
 
-More detail on those concepts are described at [this link](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). 
+More details on those concepts are available at [this link](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). 
 
 ## Purpose
 
-...
+MergeTimeDependentVariables takes as input a set of TD variable datasets, observed on overlapping sets of units of observations,and generates a new TD variable dataset that bears all the TD variables. Take an example. The first input is a TD-variable dataset of 3 variables, one categorical, one date, one integer, observed on one single unit obìf observation, P01, between day 1 and day 760, as follows
+
+|person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
+|----------|----------|----------|----------|----------|----------|
+|P01|1|15|Berlin|15Jan2012|4|
+|P01|16|27|Berlin|23Oct2022|4|
+|P01|28|720|Rome|23Oct2022|4|
+|P01|721|760|Rome|23Oct2022|5|
+
+and the second is a TD-single-variable  dataset with a float variable, on the same unit of observation and time span, as follows
+
+|person_id|start_date|end_date|value_of_salary|
+|----------|----------|----------|----------
+|P01|1|370|2.5|                          
+|P01|371|760|3.1| 
+
+
+The merged dataset is then as follows
+
+|person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|value_of_salary|
+|----------|----------|----------|----------|----------|----------|----------|
+|P01|1|15|Berlin|15Jan2012|4|2.5        |
+|P01|16|27|Berlin|23Oct2022|4|2.5       |
+|P01|28|370|Rome|23Oct2022|4|2.5        |
+|P01|371|720|Rome|23Oct2022|4|3.1       |
+|P01|721|760|Rome|23Oct2022|5|3.1       |
+
+The third record of the first dataset, that spanned between day 371 and day 760, resultes further split in two on day 720, when the value of the variable in the second dataset changed.
 
 ## Structure of input data
 
-Input is a set of data tables that contain time-dependent variables. 
+Input is a set of TD variable datasets
+
+... 
 
 ## Call to the function
 
