@@ -55,7 +55,7 @@ The merged dataset is then as follows
 |P01|371|720|Rome|23Oct2022|4|3.1       |
 |P01|721|760|Rome|23Oct2022|5|3.1       |
 
-Note that the third record of the first dataset, that spanned between day 371 and day 760, resulted further split in two on day 720, when the value of the salary changed.
+Note that the third record of the first dataset, that spanned between day 28 and day 720, resulted further split in two on day 720, when the value of the salary changed.
 
 ## Structure of input data
 
