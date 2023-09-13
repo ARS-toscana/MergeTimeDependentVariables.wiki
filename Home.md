@@ -2,7 +2,29 @@
 
 
 ## Context
-...
+
+When conducting a study, variables are collected on a set of units of observation. Among such variables, <b>time-dependent variables</b>, or <b>TD variables</b>, are variables storing a state of the unit of observation whose value may change across time.  
+
+A TD-variable dataset is a <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
+
+|person_id|start_date|end_date|value_of_address|
+|----------|----------|----------|----------|
+|P01|1|27|Berlin |
+|P01|28|760|Rome|
+|P02|1|356|Rome|
+|P02|357|562|Paris|
+
+and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple variables, as follows
+
+|person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
+|----------|----------|----------|----------|----------|----------|
+|P01|1|15|Berlin|15Jan2012|4|
+|P01|16|27|Berlin|23Oct2022|4|
+|P01|28|720|Rome|23Oct2022|4|
+|P01|721|760|Rome|23Oct2022|5|
+
+
+More detail on those concepts are described at [this link](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables). 
 
 ## Purpose
 
