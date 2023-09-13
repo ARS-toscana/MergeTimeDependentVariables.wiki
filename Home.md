@@ -28,7 +28,7 @@ More details on those concepts are available at [this link](https://github.com/A
 
 ## Purpose
 
-MergeTimeDependentVariables takes as input a set of TD variable datasets, observed on overlapping sets of units of observations,and generates a new TD variable dataset that bears all the TD variables. Take an example. The first input is a TD-variable dataset of 3 variables, one categorical, one date, one integer, observed on one single unit obìf observation, P01, between day 1 and day 760, as follows
+MergeTimeDependentVariables takes as input a set of TD-variable datasets, observed on overlapping sets of units of observations,and generates a new TD variable dataset that bears all the TD variables. Take an example. The first input is a TD-variable dataset of 3 variables: address (type categorical), date of last vaccination (type date), number of medicines taken (type integer); the variables are observed on one single unit of observation, P01, between day 1 and day 760, and are as follows
 
 |person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
 |----------|----------|----------|----------|----------|----------|
@@ -37,7 +37,7 @@ MergeTimeDependentVariables takes as input a set of TD variable datasets, observ
 |P01|28|720|Rome|23Oct2022|4|
 |P01|721|760|Rome|23Oct2022|5|
 
-and the second is a TD-single-variable  dataset with a float variable, on the same unit of observation and time span, as follows
+The second is a TD-single-variable dataset where salary is observed (type float), on the same unit of observation and time span, and is as follows
 
 |person_id|start_date|end_date|value_of_salary|
 |----------|----------|----------|----------
@@ -55,11 +55,11 @@ The merged dataset is then as follows
 |P01|371|720|Rome|23Oct2022|4|3.1       |
 |P01|721|760|Rome|23Oct2022|5|3.1       |
 
-The third record of the first dataset, that spanned between day 371 and day 760, resultes further split in two on day 720, when the value of the variable in the second dataset changed.
+Note that the third record of the first dataset, that spanned between day 371 and day 760, resulted further split in two on day 720, when the value of the salary changed.
 
 ## Structure of input data
 
-Input is a set of TD variable datasets
+Input is a list of TD-variable datasets
 
 ... 
 
